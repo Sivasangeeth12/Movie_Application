@@ -11,8 +11,9 @@ import CardHeader from "@mui/material/CardHeader";
 import Grid from "@mui/material/Grid";
 import Box from "@mui/material/Box";
 import MovieModal from "./MovieModal";
-
+import NavigationBar from "./NavigationBar"
 const Movies_To_User = () => {
+    
   const [open, setOpen] = useState(false);
   const [selectedMovie, setSelectedMovie] = useState(null);
   const [movieData, setMovieData] = useState([]);
@@ -21,6 +22,16 @@ const Movies_To_User = () => {
       setMovieData(res.data);
     });
   }, []);
+
+  const [searchTerm, setSearchTerm] = useState("");
+  const filteredMovies = movieData
+  .filter((movie) =>
+    movie.title?.toLowerCase().includes(searchTerm.toLowerCase())
+  )
+  .sort((a, b) =>
+    a.title.toLowerCase().indexOf(searchTerm.toLowerCase()) -
+    b.title.toLowerCase().indexOf(searchTerm.toLowerCase())
+  );
   return (
     <Box
       sx={{
@@ -30,8 +41,9 @@ const Movies_To_User = () => {
         color: "black",
       }}
     >
+      <NavigationBar searchTerm={searchTerm} setSearchTerm={setSearchTerm}/>
       <Grid container spacing={4} alignItems="stretch">
-        {movieData.map((data) => (
+        {filteredMovies.map((data) => (
           <Grid
             item
             xs={12}
@@ -43,7 +55,7 @@ const Movies_To_User = () => {
             <Card
               sx={{
                 width: 350,
-                height: 350,
+                height: 380,
                 display: "flex",
                 flexDirection: "column",
               }}
@@ -84,6 +96,11 @@ const Movies_To_User = () => {
 
               {/* MIDDLE SECTION (Details above button) */}
               <Box sx={{ px: 2 }}>
+
+                 <Typography variant="body2">
+                  Rated: {data?.rated ?? "N/A"}
+                </Typography>
+
                 <Typography variant="body2">
                   IMDb Rating: {data.imdb?.rating}
                 </Typography>

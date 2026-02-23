@@ -15,7 +15,7 @@ import AccountCircle from '@mui/icons-material/AccountCircle';
 import MailIcon from '@mui/icons-material/Mail';
 import NotificationsIcon from '@mui/icons-material/Notifications';
 import MoreIcon from '@mui/icons-material/MoreVert';
-
+import { useState } from 'react';
 const Search = styled('div')(({ theme }) => ({
   position: 'relative',
   borderRadius: theme.shape.borderRadius,
@@ -56,7 +56,7 @@ const StyledInputBase = styled(InputBase)(({ theme }) => ({
   },
 }));
 
-export default function PrimarySearchAppBar() {
+export default function PrimarySearchAppBar({searchTerm, setSearchTerm}) {
   const [anchorEl, setAnchorEl] = React.useState(null);
   const [mobileMoreAnchorEl, setMobileMoreAnchorEl] = React.useState(null);
 
@@ -155,7 +155,7 @@ export default function PrimarySearchAppBar() {
   );
 
   return (
-    <Box sx={{ flexGrow: 1 }}>
+    <Box sx={{ flexGrow: 1 }} >
       <AppBar position="fixed">
         <Toolbar>
           <IconButton
@@ -180,7 +180,9 @@ export default function PrimarySearchAppBar() {
               <SearchIcon />
             </SearchIconWrapper>
             <StyledInputBase
-              placeholder="Search…"
+              placeholder="Search by Title…"
+              value={searchTerm}
+              onChange={(e) => setSearchTerm(e.target.value)}
               inputProps={{ 'aria-label': 'search' }}
             />
           </Search>
@@ -227,7 +229,7 @@ export default function PrimarySearchAppBar() {
         </Toolbar>
       </AppBar>
       <Toolbar />
-      {renderMobileMenu}
+      {renderMobileMenu} 
       {renderMenu}
     </Box>
   )
