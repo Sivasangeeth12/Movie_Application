@@ -23,7 +23,7 @@ public class MovieService
         return movieRepository.findAll();
     }
     public List<Movies> getLimitedMovies() {
-        Pageable limit = PageRequest.of(0, 100);
+    Pageable limit = PageRequest.of(0, 100);
     return movieRepository.findAll(limit).getContent();
 }
 
