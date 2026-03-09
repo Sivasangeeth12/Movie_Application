@@ -15,7 +15,7 @@ import org.springframework.web.bind.annotation.RestController;
 
 import com.example.movies.model.Movies;
 import com.example.movies.service.MovieService;
-
+import com.example.movies.model.MovieDTO;
 @CrossOrigin("http://localhost:5173")
 @RestController
 public class MovieController {
@@ -44,12 +44,12 @@ public class MovieController {
     }
     
     @PostMapping("/create")
-    public Movies createMovie(@RequestBody Movies movie){
-        return movieService.createMovies(movie);
+    public Movies createMovie(@RequestBody MovieDTO moviedto){
+        return movieService.createMovies(moviedto);
     }
 
     @PatchMapping("/update/{id}")
-    public String updateMoviesById(@RequestBody Movies movie, @PathVariable String id){
-        return movieService.updateMoviesById(movie, id);
+    public String updateMoviesById(@RequestBody MovieDTO movieDto, @PathVariable String id){
+        return movieService.updateMoviesById(movieDto, id);
     }
 }

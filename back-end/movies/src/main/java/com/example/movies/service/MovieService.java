@@ -11,7 +11,7 @@ import com.example.movies.model.Movies;
 import com.example.movies.repository.MovieRepository;
 import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.PageRequest;
-
+import com.example.movies.model.MovieDTO;
 @Service
 public class MovieService 
 {
@@ -41,28 +41,43 @@ public class MovieService
         return "Movie not found";
     }
 
-    public Movies createMovies(Movies movie){
-        return movieRepository.save(movie);
+    public Movies createMovies(MovieDTO movieDto){
+        Movies m = new Movies();
+        if (movieDto.getPlot() != null) m.setPlot(movieDto.getPlot());
+        if (movieDto.getGenres() != null) m.setGenres(movieDto.getGenres());
+        if (movieDto.getRuntime() != 0) m.setRuntime(movieDto.getRuntime());
+        if (movieDto.getCast() != null) m.setCast(movieDto.getCast());
+        if (movieDto.getPoster() != null) m.setPoster(movieDto.getPoster());
+        if (movieDto.getTitle() != null) m.setTitle(movieDto.getTitle());
+        if (movieDto.getFullplot() != null) m.setFullplot(movieDto.getFullplot());
+        if (movieDto.getLanguages() != null) m.setLanguages(movieDto.getLanguages());
+        if (movieDto.getReleased() != null) m.setReleased(movieDto.getReleased());
+        if (movieDto.getDirectors() != null) m.setDirectors(movieDto.getDirectors());
+        if (movieDto.getRated() != null) m.setRated(movieDto.getRated());
+        if (movieDto.getAwards() != null) m.setAwards(movieDto.getAwards());
+        if (movieDto.getImdb() != null) m.setImdb(movieDto.getImdb());
+        if (movieDto.getType() != null) m.setType(movieDto.getType());
+        return movieRepository.save(m);
     }
 
 
-    public String updateMoviesById(Movies movie, String id)
+    public String updateMoviesById(MovieDTO movieDto, String id)
     {
         Movies oldMovie = movieRepository.findById(id).orElseThrow(()-> new RuntimeException("Not found"));
-        if (movie.getPlot() != null) oldMovie.setPlot(movie.getPlot());
-        if (movie.getGenres() != null) oldMovie.setGenres(movie.getGenres());
-        if (movie.getRuntime() != 0) oldMovie.setRuntime(movie.getRuntime());
-        if (movie.getCast() != null) oldMovie.setCast(movie.getCast());
-        if (movie.getPoster() != null) oldMovie.setPoster(movie.getPoster());
-        if (movie.getTitle() != null) oldMovie.setTitle(movie.getTitle());
-        if (movie.getFullplot() != null) oldMovie.setFullplot(movie.getFullplot());
-        if (movie.getLanguages() != null) oldMovie.setLanguages(movie.getLanguages());
-        if (movie.getReleased() != null) oldMovie.setReleased(movie.getReleased());
-        if (movie.getDirectors() != null) oldMovie.setDirectors(movie.getDirectors());
-        if (movie.getRated() != null) oldMovie.setRated(movie.getRated());
-        if (movie.getAwards() != null) oldMovie.setAwards(movie.getAwards());
-        if (movie.getImdb() != null) oldMovie.setImdb(movie.getImdb());
-        if (movie.getType() != null) oldMovie.setType(movie.getType());
+        if (movieDto.getPlot() != null) oldMovie.setPlot(movieDto.getPlot());
+        if (movieDto.getGenres() != null) oldMovie.setGenres(movieDto.getGenres());
+        if (movieDto.getRuntime() != 0) oldMovie.setRuntime(movieDto.getRuntime());
+        if (movieDto.getCast() != null) oldMovie.setCast(movieDto.getCast());
+        if (movieDto.getPoster() != null) oldMovie.setPoster(movieDto.getPoster());
+        if (movieDto.getTitle() != null) oldMovie.setTitle(movieDto.getTitle());
+        if (movieDto.getFullplot() != null) oldMovie.setFullplot(movieDto.getFullplot());
+        if (movieDto.getLanguages() != null) oldMovie.setLanguages(movieDto.getLanguages());
+        if (movieDto.getReleased() != null) oldMovie.setReleased(movieDto.getReleased());
+        if (movieDto.getDirectors() != null) oldMovie.setDirectors(movieDto.getDirectors());
+        if (movieDto.getRated() != null) oldMovie.setRated(movieDto.getRated());
+        if (movieDto.getAwards() != null) oldMovie.setAwards(movieDto.getAwards());
+        if (movieDto.getImdb() != null) oldMovie.setImdb(movieDto.getImdb());
+        if (movieDto.getType() != null) oldMovie.setType(movieDto.getType());
 
         movieRepository.save(oldMovie);
         return "Movie updated successfully. Id : " + id;

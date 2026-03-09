@@ -25,7 +25,7 @@ const Login = () => {
     const matchedUser = userData.find(
       (user) => user.email === email && user.password === password,
     );
-
+    // console.log(matchedUser)
     if (matchedUser) {
       console.log("Login success");
       navigate("/movieDetails")
